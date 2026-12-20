@@ -1,38 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Aplikasi Inventory</title>
-    
-    <link rel="icon" type="image/png" href="https://img.icons8.com/ios/50/move-by-trolley.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100vw;
-            height: 100vh; /* Fallback untuk HP lama */
-            height: 100dvh; /* KUNCI UTAMA: Tinggi layar dinamis HP modern */
-            overflow: hidden;
-            background-color: #f6f7fb;
-        }
-        
-        iframe {
-            position: fixed; /* Paksa Iframe melayang menempel tepi layar */
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            margin: 0;
-            padding: 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Laporan</title>
+
+  <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/sql.png">
+  <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/96/sql.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4e73df">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #f8f9fc;
+    }
+
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fc;
+    }
+  </style>
 </head>
 <body>
 
-    <iframe src="https://script.google.com/macros/s/AKfycbxs0ejg-gkFidOf8MdqDcKjqCnM21Nu1TSeAz9Tpvskr-3Am9BYKeO8tNHGwdXXjw_ZaQ/exec" allow="geolocation; camera; microphone" allowfullscreen></iframe>
+  <iframe id="appFrame"
+          allow="geolocation; camera; microphone; clipboard-read; clipboard-write"
+          allowfullscreen></iframe>
+
+  <script>
+    (function () {
+      var baseGasUrl = "https://script.google.com/macros/s/AKfycbxs0ejg-gkFidOf8MdqDcKjqCnM21Nu1TSeAz9Tpvskr-3Am9BYKeO8tNHGwdXXjw_ZaQ/exec";
+      var query = window.location.search || "";
+      document.getElementById("appFrame").src = baseGasUrl + query;
+    })();
+  </script>
 
 </body>
 </html>
