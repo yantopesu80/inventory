@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <title>Inventory</title>
 
-  <link rel="icon" type="image/png" href="https://icons8.com/icon/64945/warehouse.png">
-  <link rel="apple-touch-icon" href="https://icons8.com/icon/64945/warehouse.png">
+  <!-- Ikon & Pengaturan Tampilan Aplikasi HP (PWA-Ready) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cg transform='translate(14 14) scale(1.5)' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.5 9.4 7.55 4.24'/%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.29 7 12 12 20.71 7'/%3E%3Cline x1='12' x2='12' y1='22' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/96/box.png">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#4e73df">
+  <meta name="theme-color" content="#0d9488">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <style>
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -20,8 +23,31 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background-color: #f8f9fc;
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
+    #splash-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fafc;
+      color: #0d9488;
+      z-index: 1;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid #ccfbf1;
+      border-top-color: #0d9488;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     iframe {
       position: fixed;
@@ -31,21 +57,35 @@
       border: none;
       margin: 0;
       padding: 0;
-      background-color: #f8f9fc;
+      z-index: 2;
+      background: transparent;
     }
   </style>
 </head>
 <body>
 
+  <!-- Splash Screen Sementara -->
+  <div id="splash-loader">
+    <div style="font-size: 42px; margin-bottom: 8px;">📦</div>
+    <div class="spinner"></div>
+    <div style="font-weight: 700; font-size: 14px; color: #1e293b;">Memuat Inventory...</div>
+  </div>
+
+  <!-- Iframe Web App Google Apps Script -->
   <iframe id="appFrame"
           allow="geolocation; camera; microphone; clipboard-read; clipboard-write"
           allowfullscreen></iframe>
 
   <script>
     (function () {
+      // Ganti URL di bawah ini jika Inventory memiliki URL Apps Script yang berbeda
       var baseGasUrl = "https://script.google.com/macros/s/AKfycbxs0ejg-gkFidOf8MdqDcKjqCnM21Nu1TSeAz9Tpvskr-3Am9BYKeO8tNHGwdXXjw_ZaQ/exec";
       var query = window.location.search || "";
-      document.getElementById("appFrame").src = baseGasUrl + query;
+      var frame = document.getElementById("appFrame");
+      frame.onload = function () {
+        document.getElementById("splash-loader").style.display = "none";
+      };
+      frame.src = baseGasUrl + query;
     })();
   </script>
 
